@@ -4,7 +4,7 @@ import sqlite3, hashlib, os
 app = Flask(__name__)
 
 def init_db():
-    conn = sqlite3.connect('users.db')
+  koneksi = sqlite3.hubungkan('/tmp/users.db')
     conn.execute('CREATE TABLE IF NOT EXISTS users (username TEXT PRIMARY KEY, password TEXT)')
     conn.commit()
     conn.close()
@@ -20,7 +20,7 @@ def register():
     if not u or not p:
         return jsonify({'ok': False, 'msg': 'Isi semua!'})
     try:
-        conn = sqlite3.connect('users.db')
+        conn = sqlite3.connect('/tmp/users.db')
         conn.execute('INSERT INTO users VALUES (?,?)', (u, hash_pw(p)))
         conn.commit(); conn.close()
         return jsonify({'ok': True, 'msg': 'Berhasil daftar!'})
